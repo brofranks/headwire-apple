@@ -42,7 +42,7 @@ jobs:
         run: |
           [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
           test "$(git cat-file -t "refs/tags/$GITHUB_REF_NAME")" = tag
-          git cat-file tag "$GITHUB_REF_NAME" | grep -q '^-----BEGIN \(SSH\|PGP\) SIGNATURE-----$'
+          grep -q '^-----BEGIN \(SSH\|PGP\) SIGNATURE-----$' <<< "$(git cat-file tag "$GITHUB_REF_NAME")"
           test "$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")" = "$(git rev-parse HEAD)"
           git merge-base --is-ancestor HEAD "refs/remotes/origin/$DEFAULT_BRANCH" ||
             git merge-base --is-ancestor HEAD \
