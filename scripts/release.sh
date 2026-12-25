@@ -31,7 +31,7 @@ app=build/Export/Headwire.app
 test "$("$app/Contents/MacOS/Headwire" version)" = "headwire $tag" ||
 	die "the built app does not report version headwire $tag"
 # ONLY_ACTIVE_ARCH=NO above adds the slice this host does not build for.
-lipo -archs "$app/Contents/MacOS/Headwire" | grep -q x86_64 ||
+grep -q x86_64 <<< "$(lipo -archs "$app/Contents/MacOS/Headwire")" ||
 	die 'the built binary has no x86_64 slice'
 # Only assemble release assets after every signature and notarization check
 # passes.
